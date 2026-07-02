@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Sky Almaty — Demo</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,Arial,sans-serif;background:#0b261b;color:#fff} 
+  .app{min-height:100vh;display:grid;grid-template-columns:280px 1fr;background:linear-gradient(135deg,#071a13,#123524)}
+  aside{padding:28px 22px;border-right:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.18)}
+  .logo{font-size:28px;font-weight:800;line-height:1.05;margin-bottom:8px}.tag{color:#bfe7cd;font-size:13px;margin-bottom:32px}
+  .nav button{width:100%;display:block;text-align:left;border:0;border-radius:16px;padding:15px 16px;margin:8px 0;background:rgba(255,255,255,.08);color:#eafff0;font-size:15px;cursor:pointer}
+  .nav button.active,.nav button:hover{background:#7fdb9b;color:#092016;font-weight:700}
+  .note{position:absolute;bottom:24px;width:230px;color:#b8d3c3;font-size:12px;line-height:1.5}
+  main{padding:32px;overflow:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.top h1{margin:0;font-size:34px}.badge{background:rgba(127,219,155,.18);border:1px solid rgba(127,219,155,.35);padding:10px 14px;border-radius:999px;color:#c9f8d7}
+  .section{display:none;animation:fade .25s ease}.section.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:18px}.card{background:rgba(255,255,255,.95);color:#10251b;border-radius:24px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .darkcard{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);color:#fff}.big{grid-column:span 2}.aqi{font-size:86px;font-weight:900;color:#f39a35;line-height:.9}.label{color:#5d7167;font-size:13px}.value{font-size:26px;font-weight:800;margin-top:8px}.btn{border:0;border-radius:14px;background:#123524;color:white;padding:13px 18px;font-weight:700;cursor:pointer}.btn:hover{background:#1c513a}
+  .districts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.district{border-radius:22px;padding:18px;min-height:145px;color:#10251b}.green{background:#87df9a}.yellow{background:#f2dc73}.orange{background:#f1a24d}.red{background:#ee6e62}.district strong{font-size:20px}.district .num{font-size:42px;font-weight:900;margin-top:18px}
+  .route{display:grid;grid-template-columns:1fr 1fr;gap:20px}.route .recommended{outline:4px solid #7fdb9b}.chart{height:260px;display:flex;align-items:end;gap:14px;padding:20px}.bar{flex:1;background:linear-gradient(#7fdb9b,#2a6b4b);border-radius:12px 12px 4px 4px;position:relative}.bar span{position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-weight:700}
+  input,textarea{width:100%;border:1px solid #cfe0d6;border-radius:14px;padding:14px;margin:8px 0 14px;font-size:15px} textarea{height:110px}.muted{color:#d0e1d6}.pill{display:inline-block;padding:8px 11px;border-radius:999px;background:rgba(127,219,155,.16);margin:5px;border:1px solid rgba(127,219,155,.25)}
+  @media(max-width:900px){.app{grid-template-columns:1fr}aside{position:relative}.note{position:static;margin-top:20px}.grid,.districts,.route{grid-template-columns:1fr}.big{grid-column:span 1}main{padding:20px}.top{display:block}.top h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">🌿 Digital Sky<br>Almaty</div>
+    <div class="tag">From Transparency to Participation</div>
+    <div class="nav">
+      <button class="active" onclick="show('home',this)">Home Dashboard</button>
+      <button onclick="show('districts',this)">Air Quality Districts</button>
+      <button onclick="show('ai',this)">AI Health Alerts</button>
+      <button onclick="show('route',this)">Safe Route</button>
+      <button onclick="show('community',this)">Community Report</button>
+      <button onclick="show('stats',this)">Statistics</button>
+    </div>
+    <div class="note">Demo prototype for the Green Silk Road project. Uses demo data only. No external APIs required.</div>
+  </aside>
+  <main>
+    <div class="top"><h1 id="title">Home Dashboard</h1><div class="badge">Almaty, Kazakhstan · Live demo</div></div>
+
+    <section id="home" class="section active">
+      <div class="grid">
+        <div class="card big"><div class="label">Current Air Quality Index</div><div class="aqi">146</div><h2>Unhealthy</h2><p>PM2.5 levels are elevated. Sensitive groups should reduce outdoor activity.</p><button class="btn" onclick="clickNav(1)">View Districts</button></div>
+        <div class="card darkcard"><h3>AI Summary</h3><p class="muted">High PM2.5 expected after 18:00. Best time to walk: 08:00–10:00.</p><button class="btn" onclick="clickNav(2)">Open AI Alerts</button></div>
+        <div class="card"><div class="label">PM2.5</div><div class="value">58 μg/m³</div></div>
+        <div class="card"><div class="label">PM10</div><div class="value">81 μg/m³</div></div>
+        <div class="card"><div class="label">Temperature</div><div class="value">30°C</div></div>
+        <div class="card"><div class="label">Humidity</div><div class="value">48%</div></div>
+        <div class="card"><div class="label">Wind</div><div class="value">3.2 m/s</div></div>
+      </div>
+    </section>
+
+    <section id="districts" class="section">
+      <div class="districts">
+        <div class="district green"><strong>Medeu</strong><div class="num">78</div><p>Good</p></div>
+        <div class="district yellow"><strong>Bostandyk</strong><div class="num">112</div><p>Moderate</p></div>
+        <div class="district orange"><strong>Almaly</strong><div class="num">146</div><p>Unhealthy</p></div>
+        <div class="district red"><strong>Turksib</strong><div class="num">168</div><p>Unhealthy</p></div>
+      </div>
+      <div class="card darkcard" style="margin-top:20px"><h2>Static Almaty District Dashboard</h2><p class="muted">This replaces an external map so the demo works offline and can be shown safely during the presentation.</p></div>
+    </section>
+
+    <section id="ai" class="section">
+      <div class="grid">
+        <div class="card big"><h2>🤖 AI Health Assistant</h2><p>High PM2.5 expected after 18:00. Outdoor workers should wear N95 masks. Children and elderly people should stay indoors.</p><p><b>Best time outside:</b> 08:00–10:00</p><button class="btn">Enable Notifications</button></div>
+        <div class="card darkcard"><h3>Outdoor Worker Mode</h3><span class="pill">Russian</span><span class="pill">Kazakh</span><span class="pill">Uzbek</span><span class="pill">Kyrgyz</span><p class="muted">Multilingual warnings for vulnerable outdoor workers.</p></div>
+      </div>
+    </section>
+
+    <section id="route" class="section">
+      <div class="route">
+        <div class="card"><h2>🔴 Fast Route</h2><div class="value">18 min</div><p>AQI exposure: <b>152</b></p><p>Shorter, but passes through more polluted areas.</p></div>
+        <div class="card recommended"><h2>🟢 Clean Route</h2><div class="value">25 min</div><p>AQI exposure: <b>73</b></p><p>Recommended route for lower pollution exposure.</p></div>
+      </div>
+    </section>
+
+    <section id="community" class="section">
+      <div class="grid">
+        <div class="card big"><h2>Report Pollution</h2><input placeholder="Location: e.g. Turksib District"><textarea placeholder="Description: smoke, burning waste, dust..."></textarea><button class="btn">Submit Report</button></div>
+        <div class="card darkcard"><h2>Environmental Oversight Board</h2><p class="muted">Citizen reports help trigger review when pollution thresholds are exceeded.</p><p>12,450 users · 847 reports · 92% addressed</p></div>
+      </div>
+    </section>
+
+    <section id="stats" class="section">
+      <div class="card"><h2>7-Day AQI Chart</h2><div class="chart"><div class="bar" style="height:42%"><span>92</span></div><div class="bar" style="height:60%"><span>118</span></div><div class="bar" style="height:72%"><span>134</span></div><div class="bar" style="height:78%"><span>146</span></div><div class="bar" style="height:65%"><span>122</span></div><div class="bar" style="height:84%"><span>158</span></div><div class="bar" style="height:55%"><span>111</span></div></div></div>
+      <div class="grid" style="margin-top:18px"><div class="card"><div class="label">Average AQI</div><div class="value">132</div></div><div class="card"><div class="label">Cleanest District</div><div class="value">Medeu</div></div><div class="card"><div class="label">Most Polluted</div><div class="value">Turksib</div></div></div>
+    </section>
+  </main>
+</div>
+<script>
+function show(id, btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('title').innerText=btn.innerText;}
+function clickNav(i){document.querySelectorAll('.nav button')[i].click();}
+</script>
+</body>
+</html>
